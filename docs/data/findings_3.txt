@@ -1,0 +1,7 @@
+1. 73% of 1,197 team-days met their target. By department: sewing 82.9%, finishing 59.7%.
+2. Days with no style change meet target 73% of the time, versus 82% with two or more changes.
+3. Days with any idle time or idle workers meet target 22% of the time, versus 74% without.
+4. By incentive level: none 55.5%, low 84.9%, medium 93.5%, high 97.2%.
+5. Predicting the test period: gradient boosting MAE 0.093 against 0.089 for 'assume the target is met' (R2 0.297 versus 0.157).
+Recommendation: idle time (none vs any) shows the largest gap, so investigate it first. Compare within the same department and team before acting, because teams differ in target and style.
+Limit: this is observational data from one factory. Incentives and overtime are not randomly assigned, so the tables show association, not cause.

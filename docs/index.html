@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garment factory: which teams miss their target, and when</title>
+  <meta name="description" content="Garment factory analysis with SQL and Python: how often 1,197 team-days met their productivity target, and how incentives, idle time and style changes line up with it.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,500..900&family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="in top-in">
+      <div class="brand" id="brand">Data analysis project</div>
+      <nav class="links" id="links" aria-label="Project links"></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="in">
+      <div id="err" class="err" hidden></div>
+
+      <section class="hero">
+        <p class="tag">Project 03 · garment factory</p>
+        <h1 id="hero-title">Which teams miss their target</h1>
+        <p class="lead" id="hero-text">Loading the results.</p>
+        <div class="tiles" id="tiles"></div>
+      </section>
+
+      <div class="shell">
+        <aside class="panel" aria-label="Filters">
+          <div class="ph">
+            <h2>Filter the team-days</h2>
+            <button class="lnk" id="reset" type="button">Reset</button>
+          </div>
+          <div class="fld" role="group" aria-labelledby="l-dept">
+            <span class="fl" id="l-dept">Department</span>
+            <div class="seg" id="seg-dept"></div>
+          </div>
+          <label class="fld"><span class="fl">Incentive paid</span><select id="f-inc"></select></label>
+          <label class="fld"><span class="fl">Idle time</span><select id="f-idle"></select></label>
+          <label class="fld"><span class="fl">Style changes that day</span><select id="f-sty"></select></label>
+          <label class="fld"><span class="fl">Overtime (quartile)</span><select id="f-ot"></select></label>
+          <label class="fld"><span class="fl">Team size (quartile)</span><select id="f-ts"></select></label>
+          <label class="fld"><span class="fl">Team number</span><select id="f-team"></select></label>
+          <label class="fld"><span class="fl">Day of week</span><select id="f-day"></select></label>
+          <button class="go" id="dl" type="button">Download these rows (CSV)</button>
+          <p class="small">Team numbers repeat across departments, so pick a department before comparing teams.</p>
+        </aside>
+
+        <div class="stage">
+          <section class="card result" aria-live="polite">
+            <div class="chips" id="chips"></div>
+            <div class="res-row">
+              <div class="big" id="r-pct">0%</div>
+              <div class="res-t">
+                <div class="res-h" id="r-head"></div>
+                <div class="res-s" id="r-sub"></div>
+              </div>
+            </div>
+            <div class="split" id="r-split" aria-hidden="true"><i class="ok"></i><i class="no"></i></div>
+            <div class="key"><span><em class="ok"></em>Met target</span><span><em class="no"></em>Missed target</span></div>
+            <p class="warn" id="r-warn" hidden></p>
+          </section>
+
+          <section class="card">
+            <h2>What lines up with hitting the target</h2>
+            <p class="small">Each group of bars applies all your other filters. Click a bar to filter on it, click again to clear it. The dashed line is the rate for the whole group.</p>
+            <div id="factors"></div>
+          </section>
+
+          <section class="card">
+            <h2>By team</h2>
+            <div id="teams"></div>
+          </section>
+
+          <section class="card">
+            <div class="ph"><h2>Day by day</h2>
+              <label class="fld inl"><span class="fl">Show</span><select id="d-mode">
+                <option value="daily">Each day</option>
+                <option value="roll">7-day window</option>
+              </select></label>
+            </div>
+            <div class="read" id="d-read" aria-live="polite"></div>
+            <div id="daily"></div>
+            <p class="small" id="d-note"></p>
+          </section>
+
+          <section class="card">
+            <h2>How far from the target</h2>
+            <p class="small">Each bar counts team-days by actual productivity minus target. Bars right of the line met or beat the target.</p>
+            <div id="hist"></div>
+            <div class="read" id="h-read"></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="note">
+        <div>
+          <h2>Can it be predicted?</h2>
+          <p id="model-text"></p>
+        </div>
+        <div>
+          <h2>What to do next</h2>
+          <p class="rec" id="rec-title"></p>
+          <p id="rec-text"></p>
+          <p class="small" id="limit-text"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot"><div class="in">Productivity Prediction of Garment Employees (UCI 597, CC BY 4.0): 1,197 team-days from one garment factory, collected manually and checked by industry experts. Built with plain HTML, CSS and JavaScript from the notebook's CSV files.</div></footer>
+
+  <script src="vendor/papaparse.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
