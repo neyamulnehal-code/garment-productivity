@@ -10,7 +10,9 @@ notebook/   the Kaggle notebook
 ## What the page can do
 - Filter the 1,197 team-days by department, incentive, idle time, style changes, overtime, team size, team and day of week. Every number and chart updates, and the filtered rows download as CSV.
 - See how each condition lines up with hitting the target, with your other filters applied. Click a bar to filter on it.
-- Compare teams, read the day-by-day rate (each day or a 7-day window) with the pointer or the arrow keys, and see how far each team-day landed from its target.
+- A T-shirt fills to the share of team-days that met target.
+- A board shows every team-day as a button (blue met, orange missed). Hover, tap or use the arrow keys to read its work ticket.
+- Compare teams, play through the days or scrub them (each day or a 7-day window), and see how far each team-day landed from its target on a measuring-tape scale.
 
 ## Data
 Productivity Prediction of Garment Employees (UCI 597, CC BY 4.0): 1,197 team-days from one garment factory, January to March 2015. On Kaggle: `ishadss/productivity-prediction-of-garment-employees`. The notebook fixes the "sweing" spelling and a trailing space in the department names, and leaves `wip` empty for finishing teams, who have no work-in-progress counter.
